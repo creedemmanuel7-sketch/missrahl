@@ -1,0 +1,21347 @@
+:root {
+
+
+
+
+
+
+
+  --bg-deep: #0f2a24;
+
+
+
+
+
+
+
+  --bg-mid: #1a433a;
+
+
+
+
+
+
+
+  --sand: #f4faf7;
+
+
+
+
+
+
+
+  --sand-soft: #ffffff;
+
+
+
+
+
+
+
+  --ink: #14201c;
+
+
+
+
+
+
+
+  --muted: #4a5c56;
+
+
+
+
+
+
+
+  --accent: #e85d04;
+
+
+
+
+
+
+
+  --accent-soft: #ffd6b8;
+
+
+
+
+
+
+
+  --line: rgba(20, 32, 28, 0.12);
+
+
+
+
+
+
+
+  --ok: #2a9d8f;
+
+
+
+
+
+
+
+  --warn: #bc4749;
+
+
+
+
+
+
+
+  --shadow: 0 18px 50px rgba(15, 42, 36, 0.12);
+
+
+
+
+
+
+
+  --green-mist: #d7ebe3;
+
+
+
+
+
+
+
+  --green-soft: #e8f2ee;
+
+
+
+
+
+
+
+  font-family: "Outfit", system-ui, sans-serif;
+
+
+
+
+
+
+
+  line-height: 1.5;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  background: var(--sand);
+
+
+
+
+
+
+
+  font-synthesis: none;
+
+
+
+
+
+
+
+  text-rendering: optimizeLegibility;
+
+
+
+
+
+
+
+  -webkit-font-smoothing: antialiased;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*,
+
+
+
+
+
+
+
+*::before,
+
+
+
+
+
+
+
+*::after {
+
+
+
+
+
+
+
+  box-sizing: border-box;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  min-height: 100vh;
+
+
+
+
+
+
+
+  min-height: 100dvh;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  background-color: #f4faf7;
+
+
+
+
+
+
+
+  background-image:
+
+
+
+
+
+
+
+    radial-gradient(ellipse 90% 55% at 8% -5%, rgba(45, 106, 90, 0.28) 0%, transparent 58%),
+
+
+
+
+
+
+
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(26, 67, 58, 0.16) 0%, transparent 52%),
+
+
+
+
+
+
+
+    radial-gradient(ellipse 50% 35% at 70% 100%, rgba(232, 93, 4, 0.08) 0%, transparent 55%),
+
+
+
+
+
+
+
+    linear-gradient(180deg, #e4f0eb 0%, #f4faf7 38%, #ffffff 100%);
+
+
+
+
+
+
+
+  background-attachment: fixed;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#root {
+
+
+
+
+
+
+
+  min-height: 100vh;
+
+
+
+
+
+
+
+  min-height: 100dvh;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.app-shell {
+
+
+
+
+
+
+
+  width: min(1120px, calc(100% - 1.25rem));
+
+
+
+
+
+
+
+  margin: 0 auto;
+
+
+
+
+
+
+
+  padding: 0.85rem 0 calc(5.5rem + env(safe-area-inset-bottom));
+
+
+
+
+
+
+
+  animation: page-in 0.55s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.app-shell.screen-home {
+
+
+
+
+
+
+
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.offline-banner,
+
+
+
+
+
+
+
+.install-banner {
+
+
+
+
+
+
+
+  margin: 0 0 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.75rem 1rem;
+
+
+
+
+
+
+
+  border-radius: 0.85rem;
+
+
+
+
+
+
+
+  background: var(--bg-mid);
+
+
+
+
+
+
+
+  color: #faf6f0;
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.35);
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+  animation: slide-down 0.4s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.offline-banner {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+  gap: 0.65rem;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.offline-banner-copy {
+
+
+
+
+
+
+
+  flex: 1 1 12rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.offline-banner-actions {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.4rem;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.offline-banner-actions .btn {
+
+
+
+
+
+
+
+  min-height: 36px;
+
+
+
+
+
+
+
+  padding: 0.4rem 0.75rem;
+
+
+
+
+
+
+
+  font-size: 0.82rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.offline-banner.syncing {
+
+
+
+
+
+
+
+  background: #2a9d8f;
+
+
+
+
+
+
+
+  color: #04221e;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.install-banner {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.85rem;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+  background: linear-gradient(135deg, #1a433a 0%, #2d6a5a 55%, #c45a1a 140%);
+
+
+
+
+
+
+
+  color: #faf6f0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.install-banner p {
+
+
+
+
+
+
+
+  margin: 0.2rem 0 0;
+
+
+
+
+
+
+
+  opacity: 0.92;
+
+
+
+
+
+
+
+  font-size: 0.82rem;
+
+
+
+
+
+
+
+  color: #faf6f0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.install-banner-actions {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.45rem;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hero {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 1rem;
+
+
+
+
+
+
+
+  margin-bottom: 1.25rem;
+
+
+
+
+
+
+
+  min-height: auto;
+
+
+
+
+
+
+
+  align-content: end;
+
+
+
+
+
+
+
+  padding: 0.5rem 0 0.75rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hero-copy {
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  max-width: 36rem;
+
+
+
+
+
+
+
+  animation: rise 0.7s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hero-copy p {
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  opacity: 1;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hero h1 {
+
+
+
+
+
+
+
+  font-family: "Source Serif 4", Georgia, serif;
+
+
+
+
+
+
+
+  font-size: clamp(2.1rem, 8vw, 3.6rem);
+
+
+
+
+
+
+
+  line-height: 1.05;
+
+
+
+
+
+
+
+  margin: 0 0 0.7rem;
+
+
+
+
+
+
+
+  letter-spacing: -0.03em;
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hero-actions {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+  gap: 0.55rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn {
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  padding: 0.8rem 1.2rem;
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+  min-height: 44px;
+
+
+
+
+
+
+
+  transition:
+
+
+
+
+
+
+
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+
+
+
+
+
+
+
+    box-shadow 0.25s ease,
+
+
+
+
+
+
+
+    background 0.25s ease,
+
+
+
+
+
+
+
+    color 0.25s ease,
+
+
+
+
+
+
+
+    border-color 0.25s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn:hover:not(:disabled) {
+
+
+
+
+
+
+
+  transform: translateY(-2px);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn:active:not(:disabled) {
+
+
+
+
+
+
+
+  transform: translateY(0);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.panel {
+
+
+
+
+
+
+
+  background: rgba(255, 255, 255, 0.92);
+
+
+
+
+
+
+
+  border-radius: 1.2rem;
+
+
+
+
+
+
+
+  box-shadow: var(--shadow);
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+
+
+
+
+  overflow: hidden;
+
+
+
+
+
+
+
+  animation: rise 0.55s ease both;
+
+
+
+
+
+
+
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.panel:hover {
+
+
+
+
+
+
+
+  box-shadow: 0 22px 55px rgba(15, 42, 36, 0.14);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.85rem;
+
+
+
+
+
+
+
+  max-height: min(58dvh, 520px);
+
+
+
+
+
+
+
+  overflow: auto;
+
+
+
+
+
+
+
+  padding-right: 0.25rem;
+
+
+
+
+
+
+
+  -webkit-overflow-scrolling: touch;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding {
+
+
+
+
+
+
+
+  min-height: 100dvh;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  place-items: center;
+
+
+
+
+
+
+
+  padding: 1.25rem;
+
+
+
+
+
+
+
+  background:
+
+
+
+
+
+
+
+    radial-gradient(ellipse 70% 45% at 20% 0%, rgba(45, 106, 90, 0.35) 0%, transparent 55%),
+
+
+
+
+
+
+
+    linear-gradient(165deg, #e4f0eb 0%, #f4faf7 45%, #ffffff 100%);
+
+
+
+
+
+
+
+  animation: page-in 0.5s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-card {
+
+
+
+
+
+
+
+  width: min(420px, 100%);
+
+
+
+
+
+
+
+  background: #ffffff;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  border-radius: 1.4rem;
+
+
+
+
+
+
+
+  padding: 1.5rem 1.35rem 1.35rem;
+
+
+
+
+
+
+
+  box-shadow: var(--shadow);
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+
+
+
+
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-progress {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+  margin-bottom: 1.1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-progress span {
+
+
+
+
+
+
+
+  flex: 1;
+
+
+
+
+
+
+
+  height: 4px;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  background: #d9e4df;
+
+
+
+
+
+
+
+  transition: background 0.35s ease, transform 0.35s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-progress span.active,
+
+
+
+
+
+
+
+.onboarding-progress span.done {
+
+
+
+
+
+
+
+  background: var(--accent);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-progress span.active {
+
+
+
+
+
+
+
+  transform: scaleY(1.35);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-accent {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  font-size: 0.78rem;
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  letter-spacing: 0.06em;
+
+
+
+
+
+
+
+  text-transform: uppercase;
+
+
+
+
+
+
+
+  color: var(--accent);
+
+
+
+
+
+
+
+  animation: fade-in 0.4s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-card h1 {
+
+
+
+
+
+
+
+  margin: 0.35rem 0 0.55rem;
+
+
+
+
+
+
+
+  font-family: "Source Serif 4", Georgia, serif;
+
+
+
+
+
+
+
+  font-size: clamp(1.8rem, 7vw, 2.3rem);
+
+
+
+
+
+
+
+  letter-spacing: -0.03em;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+  animation: rise 0.45s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-text {
+
+
+
+
+
+
+
+  margin: 0 0 1.35rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 1rem;
+
+
+
+
+
+
+
+  line-height: 1.55;
+
+
+
+
+
+
+
+  animation: fade-in 0.5s ease 0.08s both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-actions {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.55rem;
+
+
+
+
+
+
+
+  justify-content: flex-end;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-auth-choice {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.55rem;
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.onboarding-auth-choice .btn {
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  justify-content: center;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-gate {
+
+
+
+
+
+
+
+  min-height: 100dvh;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  place-items: center;
+
+
+
+
+
+
+
+  padding: 1.25rem;
+
+
+
+
+
+
+
+  background:
+
+
+
+
+
+
+
+    radial-gradient(ellipse 70% 45% at 20% 0%, rgba(45, 106, 90, 0.35) 0%, transparent 55%),
+
+
+
+
+
+
+
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(232, 93, 4, 0.12) 0%, transparent 55%),
+
+
+
+
+
+
+
+    linear-gradient(165deg, #e4f0eb 0%, #f4faf7 45%, #ffffff 100%);
+
+
+
+
+
+
+
+  animation: page-in 0.5s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-gate-card {
+
+
+
+
+
+
+
+  width: min(420px, 100%);
+
+
+
+
+
+
+
+  background: #ffffff;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  border-radius: 1.4rem;
+
+
+
+
+
+
+
+  padding: 1.5rem 1.35rem 1.35rem;
+
+
+
+
+
+
+
+  box-shadow: var(--shadow);
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+
+
+
+
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-gate-card h1 {
+
+
+
+
+
+
+
+  margin: 0.35rem 0 0.45rem;
+
+
+
+
+
+
+
+  font-family: "Source Serif 4", Georgia, serif;
+
+
+
+
+
+
+
+  font-size: clamp(1.8rem, 7vw, 2.3rem);
+
+
+
+
+
+
+
+  letter-spacing: -0.03em;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-gate-lead {
+
+
+
+
+
+
+
+  margin: 0 0 1.15rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.98rem;
+
+
+
+
+
+
+
+  line-height: 1.55;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-switch {
+
+
+
+
+
+
+
+  margin: 1rem 0 0;
+
+
+
+
+
+
+
+  font-size: 0.88rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  text-align: center;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-switch-btn {
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  background: none;
+
+
+
+
+
+
+
+  padding: 0;
+
+
+
+
+
+
+
+  font: inherit;
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  color: var(--accent);
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+  text-decoration: underline;
+
+
+
+
+
+
+
+  text-underline-offset: 0.15em;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-switch-btn:hover {
+
+
+
+
+
+
+
+  color: var(--bg-mid);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-mode-tabs {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.4rem;
+
+
+
+
+
+
+
+  margin-bottom: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-mode-tab {
+
+
+
+
+
+
+
+  flex: 1;
+
+
+
+
+
+
+
+  border: 1px solid var(--line);
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  padding: 0.55rem 0.75rem;
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-mode-tab.active {
+
+
+
+
+
+
+
+  border-color: var(--bg-mid);
+
+
+
+
+
+
+
+  background: #e8f2ee;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.catalog-filters {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+  gap: 0.4rem;
+
+
+
+
+
+
+
+  margin-bottom: 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.filter-chip {
+
+
+
+
+
+
+
+  border: 1px solid var(--line);
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  padding: 0.4rem 0.75rem;
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+  min-height: 36px;
+
+
+
+
+
+
+
+  transition:
+
+
+
+
+
+
+
+    background 0.25s ease,
+
+
+
+
+
+
+
+    color 0.25s ease,
+
+
+
+
+
+
+
+    border-color 0.25s ease,
+
+
+
+
+
+
+
+    transform 0.2s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.filter-chip:hover {
+
+
+
+
+
+
+
+  transform: translateY(-1px);
+
+
+
+
+
+
+
+  border-color: rgba(26, 67, 58, 0.35);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.filter-chip.active {
+
+
+
+
+
+
+
+  background: var(--bg-mid);
+
+
+
+
+
+
+
+  color: #faf6f0;
+
+
+
+
+
+
+
+  border-color: var(--bg-mid);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 720px) {
+
+
+
+
+
+
+
+  .hero {
+
+
+
+
+
+
+
+    min-height: auto;
+
+
+
+
+
+
+
+    padding-top: 0.5rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .panel-head {
+
+
+
+
+
+
+
+    flex-direction: column;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .topbar {
+
+
+
+
+
+
+
+    margin-bottom: 0.75rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .composer textarea {
+
+
+
+
+
+
+
+    font-size: 16px; /* évite le zoom iOS */
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+button,
+
+
+
+
+
+
+
+input,
+
+
+
+
+
+
+
+textarea,
+
+
+
+
+
+
+
+select {
+
+
+
+
+
+
+
+  font: inherit;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+button {
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+img {
+
+
+
+
+
+
+
+  max-width: 100%;
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.topbar {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  gap: 1rem;
+
+
+
+
+
+
+
+  margin-bottom: 1.5rem;
+
+
+
+
+
+
+
+  padding: 0.65rem 0.85rem;
+
+
+
+
+
+
+
+  border-radius: 1rem;
+
+
+
+
+
+
+
+  background: rgba(255, 255, 255, 0.78);
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+
+
+
+
+  backdrop-filter: blur(10px);
+
+
+
+
+
+
+
+  box-shadow: 0 8px 28px rgba(15, 42, 36, 0.06);
+
+
+
+
+
+
+
+  animation: slide-down 0.45s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.brand {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+  text-decoration: none;
+
+
+
+
+
+
+
+  transition: transform 0.25s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+button.brand-btn {
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  background: transparent;
+
+
+
+
+
+
+
+  padding: 0;
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+  text-align: left;
+
+
+
+
+
+
+
+  font: inherit;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.brand:hover {
+
+
+
+
+
+
+
+  transform: translateX(2px);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.brand-mark {
+
+
+
+
+
+
+
+  width: 2.5rem;
+
+
+
+
+
+
+
+  height: 2.5rem;
+
+
+
+
+
+
+
+  border-radius: 0.7rem;
+
+
+
+
+
+
+
+  background: linear-gradient(135deg, var(--accent), #ffba08);
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  place-items: center;
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  color: #1a1208;
+
+
+
+
+
+
+
+  box-shadow: 0 8px 24px rgba(232, 93, 4, 0.35);
+
+
+
+
+
+
+
+  animation: soft-pulse 2.8s ease-in-out infinite;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.brand strong {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+  font-size: 1.15rem;
+
+
+
+
+
+
+
+  letter-spacing: -0.02em;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.brand span {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+  font-size: 0.78rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  opacity: 1;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pill {
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.18);
+
+
+
+
+
+
+
+  color: var(--bg-mid);
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  padding: 0.4rem 0.85rem;
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+  background: var(--green-soft);
+
+
+
+
+
+
+
+  backdrop-filter: blur(8px);
+
+
+
+
+
+
+
+  text-decoration: none;
+
+
+
+
+
+
+
+  transition:
+
+
+
+
+
+
+
+    background 0.25s ease,
+
+
+
+
+
+
+
+    color 0.25s ease,
+
+
+
+
+
+
+
+    border-color 0.25s ease,
+
+
+
+
+
+
+
+    transform 0.2s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pill:hover {
+
+
+
+
+
+
+
+  background: var(--bg-mid);
+
+
+
+
+
+
+
+  color: #faf6f0;
+
+
+
+
+
+
+
+  border-color: var(--bg-mid);
+
+
+
+
+
+
+
+  transform: translateY(-1px);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.topbar-actions {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.45rem;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.logout-pill {
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+  font: inherit;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-pill {
+
+
+
+
+
+
+
+  display: inline-flex;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+  padding: 0.35rem 0.65rem 0.35rem 0.45rem;
+
+
+
+
+
+
+
+  min-height: 40px;
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+  font: inherit;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-pill.active {
+
+
+
+
+
+
+
+  background: #e8f2ee;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-pill svg {
+
+
+
+
+
+
+
+  width: 18px;
+
+
+
+
+
+
+
+  height: 18px;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-pill-label {
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  font-size: 0.85rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.topbar-compact {
+
+
+
+
+
+
+
+  margin-bottom: 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-screen {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-direction: column;
+
+
+
+
+
+
+
+  min-height: calc(100dvh - 7.5rem);
+
+
+
+
+
+
+
+  padding: 0 !important;
+
+
+
+
+
+
+
+  overflow: hidden;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-screen .panel-body,
+
+
+
+
+
+
+
+.chat-panel-open {
+
+
+
+
+
+
+
+  flex: 1;
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-direction: column;
+
+
+
+
+
+
+
+  min-height: 0;
+
+
+
+
+
+
+
+  padding: 0.35rem 0.75rem 0.75rem !important;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-toolbar {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  gap: 0.5rem;
+
+
+
+
+
+
+
+  padding: 0.55rem 0.75rem;
+
+
+
+
+
+
+
+  border-bottom: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-toolbar-title {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.05rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-toolbar-title strong {
+
+
+
+
+
+
+
+  font-size: 0.98rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-toolbar-title span {
+
+
+
+
+
+
+
+  font-size: 0.75rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-toolbar-actions {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.3rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-tool-btn {
+
+
+
+
+
+
+
+  appearance: none;
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.15);
+
+
+
+
+
+
+
+  background: rgba(255, 255, 255, 0.7);
+
+
+
+
+
+
+
+  border-radius: 0.65rem;
+
+
+
+
+
+
+
+  min-width: 2.4rem;
+
+
+
+
+
+
+
+  min-height: 2.4rem;
+
+
+
+
+
+
+
+  font-size: 0.95rem;
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-tool-btn:disabled {
+
+
+
+
+
+
+
+  opacity: 0.5;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-history-drawer {
+
+
+
+
+
+
+
+  border-bottom: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+
+
+
+
+  background: rgba(26, 67, 58, 0.04);
+
+
+
+
+
+
+
+  padding: 0.65rem 0.75rem 0.85rem;
+
+
+
+
+
+
+
+  max-height: 40vh;
+
+
+
+
+
+
+
+  overflow: auto;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-history-head {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  margin-bottom: 0.5rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-history-list {
+
+
+
+
+
+
+
+  list-style: none;
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  padding: 0;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-history-item {
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  text-align: left;
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  border-radius: 0.7rem;
+
+
+
+
+
+
+
+  padding: 0.65rem 0.75rem;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.2rem;
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+  font: inherit;
+
+
+
+
+
+
+
+  color: inherit;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-history-item strong {
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-history-item span {
+
+
+
+
+
+
+
+  font-size: 0.75rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-history-new {
+
+
+
+
+
+
+
+  margin-bottom: 0.45rem;
+
+
+
+
+
+
+
+  background: #e8f2ee;
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-history-empty {
+
+
+
+
+
+
+
+  margin: 0.35rem 0 0;
+
+
+
+
+
+
+
+  font-size: 0.85rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-expanded {
+
+
+
+
+
+
+
+  flex: 1;
+
+
+
+
+
+
+
+  max-height: none !important;
+
+
+
+
+
+
+
+  min-height: 12rem;
+
+
+
+
+
+
+
+  gap: 1.5rem !important;
+
+
+
+
+
+
+
+  padding: 0.75rem 0.15rem 1rem !important;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.app-shell.screen-interview {
+
+
+
+
+
+
+
+  padding-top: 0.45rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.app-shell.screen-interview .offline-banner,
+
+
+
+
+
+
+
+.app-shell.screen-interview .install-banner {
+
+
+
+
+
+
+
+  margin-bottom: 0.4rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 720px) {
+
+
+
+
+
+
+
+  .chat-screen {
+
+
+
+
+
+
+
+    min-height: calc(100dvh - 6.8rem);
+
+
+
+
+
+
+
+    border-radius: 0.75rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .chat-expanded {
+
+
+
+
+
+
+
+    gap: 1.65rem !important;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .account-pill-label {
+
+
+
+
+
+
+
+    display: none;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.oauth-stack {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.55rem;
+
+
+
+
+
+
+
+  margin: 1rem 0 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-google {
+
+
+
+
+
+
+
+  display: inline-flex;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  justify-content: center;
+
+
+
+
+
+
+
+  gap: 0.65rem;
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  color: #1f1f1f;
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.22);
+
+
+
+
+
+
+
+  box-shadow: 0 8px 20px rgba(15, 42, 36, 0.06);
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-google-icon {
+
+
+
+
+
+
+
+  flex-shrink: 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-google:hover:not(:disabled) {
+
+
+
+
+
+
+
+  background: #f7faf8;
+
+
+
+
+
+
+
+  border-color: rgba(232, 93, 4, 0.45);
+
+
+
+
+
+
+
+  box-shadow: 0 10px 24px rgba(232, 93, 4, 0.12);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-google:disabled {
+
+
+
+
+
+
+
+  opacity: 0.55;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-divider {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+  margin: 1.1rem 0 0.85rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-divider::before,
+
+
+
+
+
+
+
+.auth-divider::after {
+
+
+
+
+
+
+
+  content: "";
+
+
+
+
+
+
+
+  flex: 1;
+
+
+
+
+
+
+
+  height: 1px;
+
+
+
+
+
+
+
+  background: var(--line);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-primary {
+
+
+
+
+
+
+
+  background: var(--accent);
+
+
+
+
+
+
+
+  color: #fff;
+
+
+
+
+
+
+
+  box-shadow: 0 10px 28px rgba(232, 93, 4, 0.35);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-primary:hover:not(:disabled) {
+
+
+
+
+
+
+
+  box-shadow: 0 14px 32px rgba(232, 93, 4, 0.42);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-ghost {
+
+
+
+
+
+
+
+  background: rgba(26, 67, 58, 0.08);
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.2);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-ghost:hover:not(:disabled) {
+
+
+
+
+
+
+
+  background: var(--bg-mid);
+
+
+
+
+
+
+
+  color: #faf6f0;
+
+
+
+
+
+
+
+  border-color: var(--bg-mid);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-soft {
+
+
+
+
+
+
+
+  background: var(--green-mist);
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-soft:hover:not(:disabled) {
+
+
+
+
+
+
+
+  background: #cfe3db;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn:disabled {
+
+
+
+
+
+
+
+  opacity: 0.55;
+
+
+
+
+
+
+
+  cursor: not-allowed;
+
+
+
+
+
+
+
+  transform: none;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.panel-head {
+
+
+
+
+
+
+
+  padding: 1.25rem 1.4rem 0.5rem;
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  gap: 1rem;
+
+
+
+
+
+
+
+  align-items: flex-start;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.panel-head h2 {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  font-size: 1.35rem;
+
+
+
+
+
+
+
+  letter-spacing: -0.02em;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.panel-head p {
+
+
+
+
+
+
+
+  margin: 0.35rem 0 0;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.95rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.steps {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.5rem;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.step-chip {
+
+
+
+
+
+
+
+  font-size: 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.35rem 0.7rem;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  background: var(--green-mist);
+
+
+
+
+
+
+
+  color: var(--bg-mid);
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+  transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.step-chip.active {
+
+
+
+
+
+
+
+  background: var(--bg-mid);
+
+
+
+
+
+
+
+  color: #faf6f0;
+
+
+
+
+
+
+
+  transform: scale(1.05);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.panel-body {
+
+
+
+
+
+
+
+  padding: 1rem 1.4rem 1.4rem;
+
+
+
+
+
+
+
+  animation: fade-in 0.35s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.step-panel {
+
+
+
+
+
+
+
+  animation: step-swap 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.upload-zone {
+
+
+
+
+
+
+
+  border: 1.5px dashed rgba(26, 67, 58, 0.35);
+
+
+
+
+
+
+
+  border-radius: 1rem;
+
+
+
+
+
+
+
+  padding: 1.5rem;
+
+
+
+
+
+
+
+  text-align: center;
+
+
+
+
+
+
+
+  background:
+
+
+
+
+
+
+
+    linear-gradient(180deg, rgba(42, 157, 143, 0.06), transparent),
+
+
+
+
+
+
+
+    #fff;
+
+
+
+
+
+
+
+  transition: border-color 0.2s ease, background 0.2s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.upload-zone.drag {
+
+
+
+
+
+
+
+  border-color: var(--accent);
+
+
+
+
+
+
+
+  background: #fff7f0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.upload-zone strong {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+  margin-bottom: 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.upload-zone p {
+
+
+
+
+
+
+
+  margin: 0 0 1rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.92rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.file-input {
+
+
+
+
+
+
+
+  display: none;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.thumbs {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+  margin-top: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.thumb {
+
+
+
+
+
+
+
+  position: relative;
+
+
+
+
+
+
+
+  border-radius: 0.8rem;
+
+
+
+
+
+
+
+  overflow: hidden;
+
+
+
+
+
+
+
+  aspect-ratio: 3/4;
+
+
+
+
+
+
+
+  background: #dfe8e3;
+
+
+
+
+
+
+
+  animation: fade-in 0.35s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.thumb img {
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  height: 100%;
+
+
+
+
+
+
+
+  object-fit: cover;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.thumb button {
+
+
+
+
+
+
+
+  position: absolute;
+
+
+
+
+
+
+
+  top: 0.35rem;
+
+
+
+
+
+
+
+  right: 0.35rem;
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  background: rgba(20, 32, 28, 0.75);
+
+
+
+
+
+
+
+  color: #fff;
+
+
+
+
+
+
+
+  width: 1.6rem;
+
+
+
+
+
+
+
+  height: 1.6rem;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  font-size: 0.85rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.profile-row {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+  margin-top: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+label.field {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+  font-size: 0.85rem;
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+label.field input,
+
+
+
+
+
+
+
+label.field select,
+
+
+
+
+
+
+
+.composer textarea {
+
+
+
+
+
+
+
+  border: 1px solid var(--line);
+
+
+
+
+
+
+
+  border-radius: 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.7rem 0.85rem;
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.actions-row {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+  margin-top: 1.1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-direction: column;
+
+
+
+
+
+
+
+  gap: 1.15rem;
+
+
+
+
+
+
+
+  max-height: min(62vh, 560px);
+
+
+
+
+
+
+
+  overflow: auto;
+
+
+
+
+
+
+
+  padding: 0.15rem 0.15rem 0.5rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-readable {
+
+
+
+
+
+
+
+  gap: 1.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-disclaimer {
+
+
+
+
+
+
+
+  margin: 0 0 0.65rem;
+
+
+
+
+
+
+
+  padding: 0.55rem 0.75rem;
+
+
+
+
+
+
+
+  font-size: 0.82rem;
+
+
+
+
+
+
+
+  line-height: 1.4;
+
+
+
+
+
+
+
+  color: var(--muted, #5c6b66);
+
+
+
+
+
+
+
+  background: rgba(26, 67, 58, 0.06);
+
+
+
+
+
+
+
+  border-left: 3px solid var(--green, #1a433a);
+
+
+
+
+
+
+
+  border-radius: 0 0.5rem 0.5rem 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-turn {
+
+
+
+
+
+
+
+  animation: bubble-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+
+
+
+
+
+
+  max-width: 100%;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-turn-user {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  justify-content: flex-end;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-bubble-user {
+
+
+
+
+
+
+
+  max-width: min(88%, 34rem);
+
+
+
+
+
+
+
+  padding: 0.8rem 1rem;
+
+
+
+
+
+
+
+  border-radius: 1.15rem 1.15rem 0.35rem 1.15rem;
+
+
+
+
+
+
+
+  background: var(--bg-mid);
+
+
+
+
+
+
+
+  color: #faf6f0;
+
+
+
+
+
+
+
+  font-size: 0.95rem;
+
+
+
+
+
+
+
+  line-height: 1.5;
+
+
+
+
+
+
+
+  white-space: pre-wrap;
+
+
+
+
+
+
+
+  overflow-wrap: anywhere;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-turn-assistant {
+
+
+
+
+
+
+
+  max-width: min(100%, 40rem);
+
+
+
+
+
+
+
+  padding: 0 0.15rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-assistant-body {
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  font-size: 1.02rem;
+
+
+
+
+
+
+
+  line-height: 1.65;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-assistant-body .md-body {
+
+
+
+
+
+
+
+  line-height: 1.65;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-assistant-body .md-body p {
+
+
+
+
+
+
+
+  margin: 0.55rem 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-thinking {
+
+
+
+
+
+
+
+  opacity: 0.65;
+
+
+
+
+
+
+
+  font-style: italic;
+
+
+
+
+
+
+
+  font-size: 0.95rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-actions {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+  gap: 0.2rem;
+
+
+
+
+
+
+
+  margin-top: 0.45rem;
+
+
+
+
+
+
+
+  opacity: 0.72;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-action {
+
+
+
+
+
+
+
+  appearance: none;
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  background: transparent;
+
+
+
+
+
+
+
+  color: var(--muted, #5c6b66);
+
+
+
+
+
+
+
+  width: 2.1rem;
+
+
+
+
+
+
+
+  height: 2.1rem;
+
+
+
+
+
+
+
+  border-radius: 0.5rem;
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+  font-size: 0.95rem;
+
+
+
+
+
+
+
+  line-height: 1;
+
+
+
+
+
+
+
+  display: inline-flex;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  justify-content: center;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-action:hover,
+
+
+
+
+
+
+
+.chat-action:focus-visible {
+
+
+
+
+
+
+
+  background: rgba(26, 67, 58, 0.08);
+
+
+
+
+
+
+
+  outline: none;
+
+
+
+
+
+
+
+  opacity: 1;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-action.active {
+
+
+
+
+
+
+
+  background: rgba(26, 67, 58, 0.14);
+
+
+
+
+
+
+
+  opacity: 1;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-feedback-note {
+
+
+
+
+
+
+
+  margin-top: 0.45rem;
+
+
+
+
+
+
+
+  padding: 0.65rem 0.75rem;
+
+
+
+
+
+
+
+  border-radius: 0.75rem;
+
+
+
+
+
+
+
+  background: rgba(26, 67, 58, 0.05);
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.12);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-feedback-note label {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+  font-size: 0.85rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-feedback-note textarea {
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  resize: vertical;
+
+
+
+
+
+
+
+  min-height: 3.2rem;
+
+
+
+
+
+
+
+  border-radius: 0.55rem;
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.2);
+
+
+
+
+
+
+
+  padding: 0.5rem 0.65rem;
+
+
+
+
+
+
+
+  font: inherit;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-feedback-note-actions {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.4rem;
+
+
+
+
+
+
+
+  margin-top: 0.5rem;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.composer-pill {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  align-items: flex-end;
+
+
+
+
+
+
+
+  gap: 0.5rem;
+
+
+
+
+
+
+
+  margin-top: 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.45rem 0.5rem 0.45rem 0.85rem;
+
+
+
+
+
+
+
+  border-radius: 1.35rem;
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.18);
+
+
+
+
+
+
+
+  background: rgba(255, 255, 255, 0.55);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.composer-pill textarea {
+
+
+
+
+
+
+
+  flex: 1;
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  background: transparent;
+
+
+
+
+
+
+
+  resize: none;
+
+
+
+
+
+
+
+  min-height: 2.4rem;
+
+
+
+
+
+
+
+  max-height: 7rem;
+
+
+
+
+
+
+
+  padding: 0.45rem 0;
+
+
+
+
+
+
+
+  font: inherit;
+
+
+
+
+
+
+
+  outline: none;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.composer-send {
+
+
+
+
+
+
+
+  flex-shrink: 0;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  min-height: 2.5rem;
+
+
+
+
+
+
+
+  padding: 0.45rem 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.bubble {
+
+
+
+
+
+
+
+  max-width: min(94%, 36rem);
+
+
+
+
+
+
+
+  padding: 0.95rem 1.05rem;
+
+
+
+
+
+
+
+  border-radius: 1rem;
+
+
+
+
+
+
+
+  animation: bubble-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+
+
+
+
+
+
+  font-size: 0.95rem;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  transition: transform 0.2s ease;
+
+
+
+
+
+
+
+  overflow-wrap: anywhere;
+
+
+
+
+
+
+
+  word-break: break-word;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.bubble.assistant {
+
+
+
+
+
+
+
+  background: transparent;
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  padding-left: 0.15rem;
+
+
+
+
+
+
+
+  border-radius: 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.bubble.user {
+
+
+
+
+
+
+
+  background: var(--bg-mid);
+
+
+
+
+
+
+
+  color: #faf6f0;
+
+
+
+
+
+
+
+  margin-left: auto;
+
+
+
+
+
+
+
+  border-bottom-right-radius: 0.3rem;
+
+
+
+
+
+
+
+  white-space: pre-wrap;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-preview-btn {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-direction: column;
+
+
+
+
+
+
+
+  align-items: flex-start;
+
+
+
+
+
+
+
+  gap: 0.15rem;
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  text-align: left;
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+  border: 1px dashed rgba(26, 67, 58, 0.25);
+
+
+
+
+
+
+
+  background: rgba(26, 67, 58, 0.04);
+
+
+
+
+
+
+
+  padding: 0.75rem;
+
+
+
+
+
+
+
+  border-radius: 0.65rem;
+
+
+
+
+
+
+
+  font: inherit;
+
+
+
+
+
+
+
+  color: inherit;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-preview-btn em {
+
+
+
+
+
+
+
+  font-style: normal;
+
+
+
+
+
+
+
+  font-size: 0.78rem;
+
+
+
+
+
+
+
+  color: var(--green, #1a433a);
+
+
+
+
+
+
+
+  text-decoration: underline;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-modal-backdrop {
+
+
+
+
+
+
+
+  position: fixed;
+
+
+
+
+
+
+
+  inset: 0;
+
+
+
+
+
+
+
+  z-index: 80;
+
+
+
+
+
+
+
+  background: rgba(10, 18, 16, 0.55);
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  justify-content: center;
+
+
+
+
+
+
+
+  padding: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-modal {
+
+
+
+
+
+
+
+  width: min(960px, 100%);
+
+
+
+
+
+
+
+  height: min(88vh, 900px);
+
+
+
+
+
+
+
+  background: #faf8f4;
+
+
+
+
+
+
+
+  border-radius: 1rem;
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-direction: column;
+
+
+
+
+
+
+
+  overflow: hidden;
+
+
+
+
+
+
+
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-modal-head {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  align-items: flex-start;
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.85rem 1rem;
+
+
+
+
+
+
+
+  border-bottom: 1px solid rgba(26, 67, 58, 0.12);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-modal-name {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+  color: #5c6b66;
+
+
+
+
+
+
+
+  margin-top: 0.15rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-modal-hint {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  padding: 0.45rem 1rem;
+
+
+
+
+
+
+
+  font-size: 0.82rem;
+
+
+
+
+
+
+
+  color: #5c6b66;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-modal-frame {
+
+
+
+
+
+
+
+  flex: 1;
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-modal-open {
+
+
+
+
+
+
+
+  margin: 0.65rem 1rem 0.85rem;
+
+
+
+
+
+
+
+  align-self: flex-start;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body {
+
+
+
+
+
+
+
+  line-height: 1.55;
+
+
+
+
+
+
+
+  overflow-wrap: anywhere;
+
+
+
+
+
+
+
+  word-break: break-word;
+
+
+
+
+
+
+
+  max-width: 100%;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body > :first-child {
+
+
+
+
+
+
+
+  margin-top: 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body > :last-child {
+
+
+
+
+
+
+
+  margin-bottom: 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body h1,
+
+
+
+
+
+
+
+.md-body h2,
+
+
+
+
+
+
+
+.md-body h3,
+
+
+
+
+
+
+
+.md-body h4 {
+
+
+
+
+
+
+
+  margin: 0.85rem 0 0.4rem;
+
+
+
+
+
+
+
+  line-height: 1.25;
+
+
+
+
+
+
+
+  letter-spacing: -0.02em;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body h1 {
+
+
+
+
+
+
+
+  font-size: 1.2rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body h2 {
+
+
+
+
+
+
+
+  font-size: 1.08rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body h3,
+
+
+
+
+
+
+
+.md-body h4 {
+
+
+
+
+
+
+
+  font-size: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body p {
+
+
+
+
+
+
+
+  margin: 0.45rem 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body p:last-child {
+
+
+
+
+
+
+
+  margin-bottom: 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body ul,
+
+
+
+
+
+
+
+.md-body ol {
+
+
+
+
+
+
+
+  margin: 0.4rem 0 0.55rem;
+
+
+
+
+
+
+
+  padding-left: 1.2rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body li {
+
+
+
+
+
+
+
+  margin: 0.2rem 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body strong {
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body a {
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body hr {
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  border-top: 1px solid var(--line);
+
+
+
+
+
+
+
+  margin: 0.9rem 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-table-wrap {
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  max-width: 100%;
+
+
+
+
+
+
+
+  margin: 0.55rem 0 0.75rem;
+
+
+
+
+
+
+
+  overflow-x: auto;
+
+
+
+
+
+
+
+  -webkit-overflow-scrolling: touch;
+
+
+
+
+
+
+
+  border-radius: 0.6rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body table {
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  min-width: 0;
+
+
+
+
+
+
+
+  border-collapse: collapse;
+
+
+
+
+
+
+
+  font-size: 0.86rem;
+
+
+
+
+
+
+
+  background: rgba(255, 255, 255, 0.65);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body th,
+
+
+
+
+
+
+
+.md-body td {
+
+
+
+
+
+
+
+  border: 1px solid var(--line);
+
+
+
+
+
+
+
+  padding: 0.4rem 0.55rem;
+
+
+
+
+
+
+
+  text-align: left;
+
+
+
+
+
+
+
+  vertical-align: top;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body th {
+
+
+
+
+
+
+
+  background: rgba(26, 67, 58, 0.08);
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 720px) {
+
+
+
+
+
+
+
+  .md-table-wrap {
+
+
+
+
+
+
+
+    overflow-x: visible;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .md-body table,
+
+
+
+
+
+
+
+  .md-body thead,
+
+
+
+
+
+
+
+  .md-body tbody,
+
+
+
+
+
+
+
+  .md-body th,
+
+
+
+
+
+
+
+  .md-body td,
+
+
+
+
+
+
+
+  .md-body tr {
+
+
+
+
+
+
+
+    display: block;
+
+
+
+
+
+
+
+    width: 100%;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .md-body thead {
+
+
+
+
+
+
+
+    position: absolute;
+
+
+
+
+
+
+
+    width: 1px;
+
+
+
+
+
+
+
+    height: 1px;
+
+
+
+
+
+
+
+    padding: 0;
+
+
+
+
+
+
+
+    margin: -1px;
+
+
+
+
+
+
+
+    overflow: hidden;
+
+
+
+
+
+
+
+    clip: rect(0, 0, 0, 0);
+
+
+
+
+
+
+
+    border: 0;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .md-body tr {
+
+
+
+
+
+
+
+    margin: 0 0 0.65rem;
+
+
+
+
+
+
+
+    border: 1px solid var(--line);
+
+
+
+
+
+
+
+    border-radius: 0.65rem;
+
+
+
+
+
+
+
+    background: rgba(255, 255, 255, 0.85);
+
+
+
+
+
+
+
+    padding: 0.35rem 0.55rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .md-body td {
+
+
+
+
+
+
+
+    border: none;
+
+
+
+
+
+
+
+    border-bottom: 1px solid rgba(26, 67, 58, 0.08);
+
+
+
+
+
+
+
+    padding: 0.35rem 0.15rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .md-body td:last-child {
+
+
+
+
+
+
+
+    border-bottom: none;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .md-body th {
+
+
+
+
+
+
+
+    border: none;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body code {
+
+
+
+
+
+
+
+  font-size: 0.86em;
+
+
+
+
+
+
+
+  background: rgba(20, 32, 28, 0.06);
+
+
+
+
+
+
+
+  padding: 0.1rem 0.3rem;
+
+
+
+
+
+
+
+  border-radius: 0.3rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.md-body blockquote {
+
+
+
+
+
+
+
+  margin: 0.5rem 0;
+
+
+
+
+
+
+
+  padding: 0.35rem 0.75rem;
+
+
+
+
+
+
+
+  border-left: 3px solid var(--accent);
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  background: rgba(255, 255, 255, 0.4);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.composer {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.65rem;
+
+
+
+
+
+
+
+  margin-top: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.composer textarea {
+
+
+
+
+
+
+
+  min-height: 88px;
+
+
+
+
+
+
+
+  resize: vertical;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.schools {
+
+
+
+
+
+
+
+  margin-top: 2rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.schools h2 {
+
+
+
+
+
+
+
+  margin: 0 0 0.35rem;
+
+
+
+
+
+
+
+  font-size: 1.5rem;
+
+
+
+
+
+
+
+  letter-spacing: -0.02em;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.schools > p {
+
+
+
+
+
+
+
+  margin: 0 0 1rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-grid {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.65rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-card {
+
+
+
+
+
+
+
+  background: rgba(255, 255, 255, 0.95);
+
+
+
+
+
+
+
+  border: 1px solid rgba(20, 32, 28, 0.08);
+
+
+
+
+
+
+
+  border-radius: 1rem;
+
+
+
+
+
+
+
+  padding: 0.85rem 1rem;
+
+
+
+
+
+
+
+  animation: rise 0.45s ease both;
+
+
+
+
+
+
+
+  transition:
+
+
+
+
+
+
+
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+
+
+
+
+
+
+
+    box-shadow 0.25s ease,
+
+
+
+
+
+
+
+    border-color 0.25s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-card:hover {
+
+
+
+
+
+
+
+  transform: translateY(-2px);
+
+
+
+
+
+
+
+  box-shadow: 0 12px 28px rgba(15, 42, 36, 0.1);
+
+
+
+
+
+
+
+  border-color: rgba(26, 67, 58, 0.22);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-card.compact {
+
+
+
+
+
+
+
+  padding: 0.55rem 0.75rem 0.75rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-card.open {
+
+
+
+
+
+
+
+  border-color: rgba(42, 157, 143, 0.4);
+
+
+
+
+
+
+
+  background: #f3faf7;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-toggle {
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  background: transparent;
+
+
+
+
+
+
+
+  padding: 0.35rem 0.15rem;
+
+
+
+
+
+
+
+  text-align: left;
+
+
+
+
+
+
+
+  color: inherit;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-toggle-main {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+  gap: 0.4rem 0.55rem;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-toggle h3 {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  font-size: 1.02rem;
+
+
+
+
+
+
+
+  margin-right: 0.15rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chevron {
+
+
+
+
+
+
+
+  width: 1.6rem;
+
+
+
+
+
+
+
+  height: 1.6rem;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  place-items: center;
+
+
+
+
+
+
+
+  background: #e7efe9;
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  flex-shrink: 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-one-liner {
+
+
+
+
+
+
+
+  margin: 0.15rem 0.15rem 0.35rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.88rem;
+
+
+
+
+
+
+
+  display: -webkit-box;
+
+
+
+
+
+
+
+  -webkit-line-clamp: 2;
+
+
+
+
+
+
+
+  -webkit-box-orient: vertical;
+
+
+
+
+
+
+
+  overflow: hidden;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-card.open .school-one-liner {
+
+
+
+
+
+
+
+  -webkit-line-clamp: unset;
+
+
+
+
+
+
+
+  overflow: visible;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.tuition-line {
+
+
+
+
+
+
+
+  margin: 0 0.15rem 0.65rem;
+
+
+
+
+
+
+
+  font-size: 0.84rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-details {
+
+
+
+
+
+
+
+  padding: 0.15rem 0.15rem 0.25rem;
+
+
+
+
+
+
+
+  border-top: 1px solid var(--line);
+
+
+
+
+
+
+
+  margin-top: 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.program-list {
+
+
+
+
+
+
+
+  list-style: none;
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  padding: 0;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.55rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.program-list li {
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  border: 1px solid var(--line);
+
+
+
+
+
+
+
+  border-radius: 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.65rem 0.75rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.program-top {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.program-top strong {
+
+
+
+
+
+
+
+  font-size: 0.94rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.program-blurb,
+
+
+
+
+
+
+
+.program-deadline {
+
+
+
+
+
+
+
+  margin: 0.35rem 0 0;
+
+
+
+
+
+
+
+  font-size: 0.84rem;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.program-deadline {
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.tag {
+
+
+
+
+
+
+
+  font-size: 0.7rem;
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  text-transform: uppercase;
+
+
+
+
+
+
+
+  letter-spacing: 0.04em;
+
+
+
+
+
+
+
+  padding: 0.22rem 0.5rem;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  background: #d9ebe4;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.tag.cames {
+
+
+
+
+
+
+
+  background: #fff3d6;
+
+
+
+
+
+
+
+  color: #7a5200;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.tag.quiet {
+
+
+
+
+
+
+
+  background: #f0ebe3;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  text-transform: none;
+
+
+
+
+
+
+
+  letter-spacing: 0;
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.tag.prive {
+
+
+
+
+
+
+
+  background: var(--accent-soft);
+
+
+
+
+
+
+
+  color: #7a2e00;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.tag.inter_etats {
+
+
+
+
+
+
+
+  background: #dce7ff;
+
+
+
+
+
+
+
+  color: #1e3a8a;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.meta {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  flex-wrap: wrap;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.meta span {
+
+
+
+
+
+
+
+  font-size: 0.72rem;
+
+
+
+
+
+
+
+  background: #f7f3ec;
+
+
+
+
+
+
+
+  border: 1px solid var(--line);
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  padding: 0.18rem 0.5rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.meta .hard {
+
+
+
+
+
+
+
+  border-color: rgba(188, 71, 73, 0.35);
+
+
+
+
+
+
+
+  color: var(--warn);
+
+
+
+
+
+
+
+  background: #fff1f1;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.docs-intro {
+
+
+
+
+
+
+
+  margin: 1rem 0 0.5rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.92rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-section {
+
+
+
+
+
+
+
+  margin-top: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-section h3 {
+
+
+
+
+
+
+
+  margin: 0 0 0.55rem;
+
+
+
+
+
+
+
+  font-size: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-grid {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+
+
+
+
+
+
+
+  gap: 0.65rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-card {
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  border: 1px dashed rgba(26, 67, 58, 0.28);
+
+
+
+
+
+
+
+  border-radius: 0.9rem;
+
+
+
+
+
+
+
+  padding: 0.7rem;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.45rem;
+
+
+
+
+
+
+
+  transition:
+
+
+
+
+
+
+
+    transform 0.25s ease,
+
+
+
+
+
+
+
+    box-shadow 0.25s ease,
+
+
+
+
+
+
+
+    border-color 0.25s ease,
+
+
+
+
+
+
+
+    background 0.25s ease;
+
+
+
+
+
+
+
+  animation: rise 0.4s ease both;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-card:hover {
+
+
+
+
+
+
+
+  transform: translateY(-2px);
+
+
+
+
+
+
+
+  box-shadow: 0 10px 24px rgba(15, 42, 36, 0.08);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-card.filled {
+
+
+
+
+
+
+
+  border-style: solid;
+
+
+
+
+
+
+
+  border-color: rgba(42, 157, 143, 0.45);
+
+
+
+
+
+
+
+  background: #f3faf7;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-card-head {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-card-head strong {
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-card p {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-preview img {
+
+
+
+
+
+
+
+  width: 100%;
+
+
+
+
+
+
+
+  aspect-ratio: 3/4;
+
+
+
+
+
+
+
+  object-fit: cover;
+
+
+
+
+
+
+
+  border-radius: 0.55rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-preview {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  place-items: center;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+  aspect-ratio: 3/4;
+
+
+
+
+
+
+
+  border-radius: 0.55rem;
+
+
+
+
+
+
+
+  background: linear-gradient(160deg, #e8f2ee, #d7ebe3);
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.15);
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+  padding: 0.5rem;
+
+
+
+
+
+
+
+  text-align: center;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-preview span {
+
+
+
+
+
+
+
+  font-weight: 800;
+
+
+
+
+
+
+
+  letter-spacing: 0.06em;
+
+
+
+
+
+
+
+  font-size: 1.1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.pdf-preview small {
+
+
+
+
+
+
+
+  font-size: 0.72rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  word-break: break-all;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-card-actions {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+  margin-top: 0.4rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-card-actions .btn {
+
+
+
+
+
+
+
+  padding: 0.45rem 0.7rem;
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-layout {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  grid-template-columns: minmax(220px, 280px) 1fr;
+
+
+
+
+
+
+
+  gap: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-tabs {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.4rem;
+
+
+
+
+
+
+
+  margin-bottom: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-tab {
+
+
+
+
+
+
+
+  border: 1px solid var(--line);
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  padding: 0.45rem 0.9rem;
+
+
+
+
+
+
+
+  font-size: 0.85rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-tab.active {
+
+
+
+
+
+
+
+  border-color: var(--bg-mid);
+
+
+
+
+
+
+
+  background: #e8f2ee;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-list {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.45rem;
+
+
+
+
+
+
+
+  align-content: start;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-item {
+
+
+
+
+
+
+
+  border: 1px solid var(--line);
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  border-radius: 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.7rem 0.8rem;
+
+
+
+
+
+
+
+  text-align: left;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.15rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-item strong {
+
+
+
+
+
+
+
+  font-size: 0.95rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-item span,
+
+
+
+
+
+
+
+.review-item-line {
+
+
+
+
+
+
+
+  font-size: 0.74rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  line-height: 1.35;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-item.active {
+
+
+
+
+
+
+
+  border-color: var(--bg-mid);
+
+
+
+
+
+
+
+  background: #e8f2ee;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-detail-meta {
+
+
+
+
+
+
+
+  margin-bottom: 0.85rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-thread-title {
+
+
+
+
+
+
+
+  margin: 1.25rem 0 0.55rem;
+
+
+
+
+
+
+
+  font-size: 1rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-chat {
+
+
+
+
+
+
+
+  max-height: min(50vh, 480px);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 720px) {
+
+
+
+
+
+
+
+  .review-layout {
+
+
+
+
+
+
+
+    grid-template-columns: 1fr;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.footnote {
+
+
+
+
+
+
+
+  margin-top: 1.5rem;
+
+
+
+
+
+
+
+  font-size: 0.82rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.status {
+
+
+
+
+
+
+
+  margin-top: 0.75rem;
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.status.error {
+
+
+
+
+
+
+
+  color: #7a1f22;
+
+
+
+
+
+
+
+  background: #fff1f1;
+
+
+
+
+
+
+
+  border: 1px solid rgba(188, 71, 73, 0.28);
+
+
+
+
+
+
+
+  border-radius: 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.75rem 0.9rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.status.success {
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+  background: #e8f2ee;
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.18);
+
+
+
+
+
+
+
+  border-radius: 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.75rem 0.9rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-danger {
+
+
+
+
+
+
+
+  background: #9b2c2c;
+
+
+
+
+
+
+
+  color: #fff;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.btn-danger:hover:not(:disabled) {
+
+
+
+
+
+
+
+  background: #7f1d1d;
+
+
+
+
+
+
+
+  box-shadow: 0 10px 24px rgba(155, 44, 44, 0.28);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-danger {
+
+
+
+
+
+
+
+  margin-top: 1rem;
+
+
+
+
+
+
+
+  border-color: rgba(155, 44, 44, 0.28);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-delete-list {
+
+
+
+
+
+
+
+  margin: 0 0 1rem;
+
+
+
+
+
+
+
+  padding-left: 1.2rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.92rem;
+
+
+
+
+
+
+
+  line-height: 1.45;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-delete-list li {
+
+
+
+
+
+
+
+  margin: 0.25rem 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.consent-row {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.65rem;
+
+
+
+
+
+
+
+  align-items: flex-start;
+
+
+
+
+
+
+
+  font-size: 0.86rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  line-height: 1.45;
+
+
+
+
+
+
+
+  margin-bottom: 0.75rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.consent-row input {
+
+
+
+
+
+
+
+  margin-top: 0.2rem;
+
+
+
+
+
+
+
+  flex-shrink: 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-banner {
+
+
+
+
+
+
+
+  margin: 0 0 0.85rem;
+
+
+
+
+
+
+
+  padding: 0.75rem 0.9rem;
+
+
+
+
+
+
+
+  border-radius: 0.75rem;
+
+
+
+
+
+
+
+  background: #fff7ed;
+
+
+
+
+
+
+
+  border: 1px solid rgba(232, 93, 4, 0.25);
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-list {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.85rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-card {
+
+
+
+
+
+
+
+  border: 1px solid var(--line);
+
+
+
+
+
+
+
+  border-radius: 1rem;
+
+
+
+
+
+
+
+  padding: 0.9rem 1rem;
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.55rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-card.done {
+
+
+
+
+
+
+
+  background: #e8f2ee;
+
+
+
+
+
+
+
+  border-color: rgba(26, 67, 58, 0.22);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-check {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  gap: 0.65rem;
+
+
+
+
+
+
+
+  align-items: flex-start;
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-check strong {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-check em {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+  font-style: normal;
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-window {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-pieces {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  padding-left: 1.15rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.86rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-notes {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  font-size: 0.84rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-badge {
+
+
+
+
+
+
+
+  display: inline-block;
+
+
+
+
+
+
+
+  font-size: 0.75rem;
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+  padding: 0.25rem 0.55rem;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-badge.warn {
+
+
+
+
+
+
+
+  background: #ffedd5;
+
+
+
+
+
+
+
+  color: #9a3412;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.checklist-badge.ok {
+
+
+
+
+
+
+
+  background: #e8f2ee;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.mentor-alert {
+
+
+
+
+
+
+
+  margin: 0 0 1rem;
+
+
+
+
+
+
+
+  padding: 0.75rem 0.9rem;
+
+
+
+
+
+
+
+  border-radius: 0.75rem;
+
+
+
+
+
+
+
+  background: #fff7ed;
+
+
+
+
+
+
+
+  border: 1px solid rgba(232, 93, 4, 0.28);
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-screen {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 1.25rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.you-are-here {
+
+
+
+
+
+
+
+  margin: 0 0 0.35rem;
+
+
+
+
+
+
+
+  font-size: 0.78rem;
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  letter-spacing: 0.06em;
+
+
+
+
+
+
+
+  text-transform: uppercase;
+
+
+
+
+
+
+
+  color: var(--accent);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.next-step-banner {
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  border: 1px solid rgba(232, 93, 4, 0.28);
+
+
+
+
+
+
+
+  border-radius: 1rem;
+
+
+
+
+
+
+
+  padding: 0.9rem 1rem;
+
+
+
+
+
+
+
+  box-shadow: 0 10px 28px rgba(232, 93, 4, 0.08);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.next-step-banner strong {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+  color: var(--accent);
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+  letter-spacing: 0.04em;
+
+
+
+
+
+
+
+  text-transform: uppercase;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.next-step-banner p {
+
+
+
+
+
+
+
+  margin: 0.35rem 0 0.7rem;
+
+
+
+
+
+
+
+  color: var(--ink);
+
+
+
+
+
+
+
+  font-size: 0.95rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.progress-track {
+
+
+
+
+
+
+
+  height: 6px;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  background: #e8efe9;
+
+
+
+
+
+
+
+  overflow: hidden;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.progress-fill {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+  height: 100%;
+
+
+
+
+
+
+
+  border-radius: 999px;
+
+
+
+
+
+
+
+  background: linear-gradient(90deg, var(--accent), #ffba08);
+
+
+
+
+
+
+
+  transition: width 0.35s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-section-label {
+
+
+
+
+
+
+
+  margin: 0.35rem 0 0;
+
+
+
+
+
+
+
+  font-size: 0.75rem;
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  letter-spacing: 0.06em;
+
+
+
+
+
+
+
+  text-transform: uppercase;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav-secondary {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav-card {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.3rem;
+
+
+
+
+
+
+
+  text-align: left;
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.14);
+
+
+
+
+
+
+
+  background: rgba(255, 255, 255, 0.92);
+
+
+
+
+
+
+
+  border-radius: 1.1rem;
+
+
+
+
+
+
+
+  padding: 1.05rem 1.15rem;
+
+
+
+
+
+
+
+  box-shadow: var(--shadow);
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+  min-height: 48px;
+
+
+
+
+
+
+
+  transition:
+
+
+
+
+
+
+
+    transform 0.25s ease,
+
+
+
+
+
+
+
+    border-color 0.25s ease,
+
+
+
+
+
+
+
+    box-shadow 0.25s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav-card-primary {
+
+
+
+
+
+
+
+  border-color: rgba(26, 67, 58, 0.22);
+
+
+
+
+
+
+
+  background: linear-gradient(165deg, #ffffff 0%, #f3faf7 100%);
+
+
+
+
+
+
+
+  padding: 1.2rem 1.2rem 1.15rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav-icon {
+
+
+
+
+
+
+
+  display: inline-flex;
+
+
+
+
+
+
+
+  color: var(--bg-mid);
+
+
+
+
+
+
+
+  margin-bottom: 0.15rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav-card:hover {
+
+
+
+
+
+
+
+  transform: translateY(-2px);
+
+
+
+
+
+
+
+  border-color: var(--bg-mid);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav-card:active {
+
+
+
+
+
+
+
+  transform: translateY(0);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav-card-muted {
+
+
+
+
+
+
+
+  border-style: dashed;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav-label {
+
+
+
+
+
+
+
+  font-family: "Source Serif 4", Georgia, serif;
+
+
+
+
+
+
+
+  font-size: 1.25rem;
+
+
+
+
+
+
+
+  font-weight: 700;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+  letter-spacing: -0.02em;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.home-nav-desc {
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  line-height: 1.4;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.field-hint {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  font-size: 0.86rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  line-height: 1.4;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.screen-panel {
+
+
+
+
+
+
+
+  margin-top: 0.35rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.screen-back {
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  background: transparent;
+
+
+
+
+
+
+
+  color: var(--bg-mid);
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+  font-size: 0.92rem;
+
+
+
+
+
+
+
+  padding: 0.45rem 0.15rem;
+
+
+
+
+
+
+
+  margin: 0 0 0.35rem -0.15rem;
+
+
+
+
+
+
+
+  min-height: 44px;
+
+
+
+
+
+
+
+  cursor: pointer;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-block {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  gap: 0.65rem;
+
+
+
+
+
+
+
+  margin-bottom: 1.35rem;
+
+
+
+
+
+
+
+  padding-bottom: 1.15rem;
+
+
+
+
+
+
+
+  border-bottom: 1px solid var(--line);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-block h3 {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  font-size: 1.05rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-meta {
+
+
+
+
+
+
+
+  margin: 0;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.92rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.account-block-danger {
+
+
+
+
+
+
+
+  border-bottom: none;
+
+
+
+
+
+
+
+  padding-bottom: 0;
+
+
+
+
+
+
+
+  margin-bottom: 0;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.bottom-nav {
+
+
+
+
+
+
+
+  position: fixed;
+
+
+
+
+
+
+
+  left: 50%;
+
+
+
+
+
+
+
+  bottom: 0;
+
+
+
+
+
+
+
+  transform: translateX(-50%);
+
+
+
+
+
+
+
+  width: min(1120px, 100%);
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  grid-template-columns: repeat(5, 1fr);
+
+
+
+
+
+
+
+  gap: 0.1rem;
+
+
+
+
+
+
+
+  padding: 0.4rem 0.25rem calc(0.4rem + env(safe-area-inset-bottom));
+
+
+
+
+
+
+
+  background: rgba(255, 255, 255, 0.96);
+
+
+
+
+
+
+
+  border-top: 1px solid rgba(26, 67, 58, 0.12);
+
+
+
+
+
+
+
+  backdrop-filter: blur(10px);
+
+
+
+
+
+
+
+  z-index: 40;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.bottom-nav button {
+
+
+
+
+
+
+
+  border: none;
+
+
+
+
+
+
+
+  background: transparent;
+
+
+
+
+
+
+
+  border-radius: 0.75rem;
+
+
+
+
+
+
+
+  padding: 0.4rem 0.15rem;
+
+
+
+
+
+
+
+  font-size: 0.68rem;
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  min-height: 52px;
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  justify-items: center;
+
+
+
+
+
+
+
+  align-content: center;
+
+
+
+
+
+
+
+  gap: 0.15rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.bottom-nav button svg {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.bottom-nav button.active {
+
+
+
+
+
+
+
+  background: #e8f2ee;
+
+
+
+
+
+
+
+  color: var(--bg-deep);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.bottom-nav button.active svg {
+
+
+
+
+
+
+
+  color: var(--accent);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-website {
+
+
+
+
+
+
+
+  margin: 0.35rem 0 0.65rem;
+
+
+
+
+
+
+
+  font-size: 0.9rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-website a {
+
+
+
+
+
+
+
+  color: var(--green, #1a433a);
+
+
+
+
+
+
+
+  font-weight: 600;
+
+
+
+
+
+
+
+  text-decoration: underline;
+
+
+
+
+
+
+
+  text-underline-offset: 2px;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-website-url {
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+  word-break: break-all;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.usage-panel {
+
+
+
+
+
+
+
+  margin: 0 0 1rem;
+
+
+
+
+
+
+
+  padding: 0.85rem 1rem;
+
+
+
+
+
+
+
+  border-radius: 0.9rem;
+
+
+
+
+
+
+
+  background: rgba(26, 67, 58, 0.05);
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.12);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.usage-panel-head {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  align-items: center;
+
+
+
+
+
+
+
+  gap: 0.75rem;
+
+
+
+
+
+
+
+  margin-bottom: 0.5rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.usage-total {
+
+
+
+
+
+
+
+  margin: 0 0 0.75rem;
+
+
+
+
+
+
+
+  font-size: 0.92rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.usage-grid {
+
+
+
+
+
+
+
+  display: grid;
+
+
+
+
+
+
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+
+
+
+
+
+
+  gap: 0.55rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.usage-card {
+
+
+
+
+
+
+
+  background: #fff;
+
+
+
+
+
+
+
+  border-radius: 0.7rem;
+
+
+
+
+
+
+
+  padding: 0.65rem 0.7rem;
+
+
+
+
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.usage-card h4 {
+
+
+
+
+
+
+
+  margin: 0 0 0.4rem;
+
+
+
+
+
+
+
+  text-transform: capitalize;
+
+
+
+
+
+
+
+  font-size: 0.88rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.usage-card p {
+
+
+
+
+
+
+
+  display: flex;
+
+
+
+
+
+
+
+  justify-content: space-between;
+
+
+
+
+
+
+
+  gap: 0.35rem;
+
+
+
+
+
+
+
+  margin: 0.2rem 0;
+
+
+
+
+
+
+
+  font-size: 0.8rem;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.usage-card .usage-meta {
+
+
+
+
+
+
+
+  display: block;
+
+
+
+
+
+
+
+  margin-top: 0.35rem;
+
+
+
+
+
+
+
+  color: var(--muted);
+
+
+
+
+
+
+
+  font-size: 0.72rem;
+
+
+
+
+
+
+
+  line-height: 1.35;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 720px) {
+
+
+
+
+
+
+
+  .usage-grid {
+
+
+
+
+
+
+
+    grid-template-columns: 1fr;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .app-shell {
+
+
+
+
+
+
+
+    width: 100%;
+
+
+
+
+
+
+
+    max-width: 100%;
+
+
+
+
+
+
+
+    margin: 0;
+
+
+
+
+
+
+
+    padding: 0.55rem 0.7rem calc(4.75rem + env(safe-area-inset-bottom));
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .topbar {
+
+
+
+
+
+
+
+    margin-bottom: 0.55rem;
+
+
+
+
+
+
+
+    gap: 0.5rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .panel {
+
+
+
+
+
+
+
+    border-radius: 0.85rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .panel-head {
+
+
+
+
+
+
+
+    padding: 0.85rem 0.9rem 0.55rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .panel-head h2 {
+
+
+
+
+
+
+
+    font-size: 1.15rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .panel-body,
+
+
+
+
+
+
+
+  .step-panel {
+
+
+
+
+
+
+
+    padding: 0.7rem 0.85rem 0.95rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .chat,
+
+
+
+
+
+
+
+  .chat-readable {
+
+
+
+
+
+
+
+    max-height: min(58dvh, 520px);
+
+
+
+
+
+
+
+    gap: 1rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .chat-assistant-body {
+
+
+
+
+
+
+
+    font-size: 0.98rem;
+
+
+
+
+
+
+
+    line-height: 1.62;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .chat-bubble-user {
+
+
+
+
+
+
+
+    font-size: 0.92rem;
+
+
+
+
+
+
+
+    max-width: 92%;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .composer-pill {
+
+
+
+
+
+
+
+    position: sticky;
+
+
+
+
+
+
+
+    bottom: 0.15rem;
+
+
+
+
+
+
+
+    z-index: 5;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .bottom-nav {
+
+
+
+
+
+
+
+    width: 100%;
+
+
+
+
+
+
+
+    padding: 0.3rem 0.15rem calc(0.3rem + env(safe-area-inset-bottom));
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .bottom-nav button {
+
+
+
+
+
+
+
+    min-height: 48px;
+
+
+
+
+
+
+
+    font-size: 0.62rem;
+
+
+
+
+
+
+
+    gap: 0.1rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .doc-grid {
+
+
+
+
+
+
+
+    grid-template-columns: 1fr;
+
+
+
+
+
+
+
+    gap: 0.65rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .home-nav-grid {
+
+
+
+
+
+
+
+    gap: 0.55rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .auth-gate-card {
+
+
+
+
+
+
+
+    width: min(100%, 26rem);
+
+
+
+
+
+
+
+    margin: 0.75rem;
+
+
+
+
+
+
+
+    padding: 1.1rem 1rem 1.25rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes rise {
+
+
+
+
+
+
+
+  from {
+
+
+
+
+
+
+
+    opacity: 0;
+
+
+
+
+
+
+
+    transform: translateY(14px);
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+  to {
+
+
+
+
+
+
+
+    opacity: 1;
+
+
+
+
+
+
+
+    transform: none;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes fade-in {
+
+
+
+
+
+
+
+  from {
+
+
+
+
+
+
+
+    opacity: 0;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+  to {
+
+
+
+
+
+
+
+    opacity: 1;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes page-in {
+
+
+
+
+
+
+
+  from {
+
+
+
+
+
+
+
+    opacity: 0;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+  to {
+
+
+
+
+
+
+
+    opacity: 1;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes slide-down {
+
+
+
+
+
+
+
+  from {
+
+
+
+
+
+
+
+    opacity: 0;
+
+
+
+
+
+
+
+    transform: translateY(-10px);
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+  to {
+
+
+
+
+
+
+
+    opacity: 1;
+
+
+
+
+
+
+
+    transform: none;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes step-swap {
+
+
+
+
+
+
+
+  from {
+
+
+
+
+
+
+
+    opacity: 0;
+
+
+
+
+
+
+
+    transform: translateY(10px) scale(0.985);
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+  to {
+
+
+
+
+
+
+
+    opacity: 1;
+
+
+
+
+
+
+
+    transform: none;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes bubble-in {
+
+
+
+
+
+
+
+  from {
+
+
+
+
+
+
+
+    opacity: 0;
+
+
+
+
+
+
+
+    transform: translateY(8px) scale(0.97);
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+  to {
+
+
+
+
+
+
+
+    opacity: 1;
+
+
+
+
+
+
+
+    transform: none;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes soft-pulse {
+
+
+
+
+
+
+
+  0%,
+
+
+
+
+
+
+
+  100% {
+
+
+
+
+
+
+
+    box-shadow: 0 8px 24px rgba(232, 93, 4, 0.3);
+
+
+
+
+
+
+
+    transform: scale(1);
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+  50% {
+
+
+
+
+
+
+
+    box-shadow: 0 10px 28px rgba(232, 93, 4, 0.45);
+
+
+
+
+
+
+
+    transform: scale(1.03);
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-slot,
+
+
+
+
+
+
+
+.review-item,
+
+
+
+
+
+
+
+.thumb,
+
+
+
+
+
+
+
+.upload-zone,
+
+
+
+
+
+
+
+.meta span,
+
+
+
+
+
+
+
+.badge {
+
+
+
+
+
+
+
+  transition:
+
+
+
+
+
+
+
+    transform 0.25s ease,
+
+
+
+
+
+
+
+    background 0.25s ease,
+
+
+
+
+
+
+
+    border-color 0.25s ease,
+
+
+
+
+
+
+
+    box-shadow 0.25s ease,
+
+
+
+
+
+
+
+    color 0.25s ease;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.doc-slot:hover,
+
+
+
+
+
+
+
+.review-item:hover {
+
+
+
+
+
+
+
+  transform: translateY(-1px);
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.school-grid > .school-card:nth-child(1) { animation-delay: 0.02s; }
+
+
+
+
+
+
+
+.school-grid > .school-card:nth-child(2) { animation-delay: 0.06s; }
+
+
+
+
+
+
+
+.school-grid > .school-card:nth-child(3) { animation-delay: 0.1s; }
+
+
+
+
+
+
+
+.school-grid > .school-card:nth-child(4) { animation-delay: 0.14s; }
+
+
+
+
+
+
+
+.school-grid > .school-card:nth-child(5) { animation-delay: 0.18s; }
+
+
+
+
+
+
+
+.school-grid > .school-card:nth-child(6) { animation-delay: 0.22s; }
+
+
+
+
+
+
+
+.school-grid > .school-card:nth-child(7) { animation-delay: 0.26s; }
+
+
+
+
+
+
+
+.school-grid > .school-card:nth-child(8) { animation-delay: 0.3s; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat > .bubble:nth-last-child(-n + 4) {
+
+
+
+
+
+
+
+  animation-duration: 0.45s;
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+
+
+
+
+
+
+  *,
+
+
+
+
+
+
+
+  *::before,
+
+
+
+
+
+
+
+  *::after {
+
+
+
+
+
+
+
+    animation-duration: 0.01ms !important;
+
+
+
+
+
+
+
+    animation-iteration-count: 1 !important;
+
+
+
+
+
+
+
+    transition-duration: 0.01ms !important;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 720px) {
+
+
+
+
+
+
+
+  .hero {
+
+
+
+
+
+
+
+    min-height: auto;
+
+
+
+
+
+
+
+    padding-top: 1.5rem;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .panel-head {
+
+
+
+
+
+
+
+    flex-direction: column;
+
+
+
+
+
+
+
+  }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.chat-toolbar {
+
+
+
+  position: sticky;
+
+
+
+  top: 0;
+
+
+
+  z-index: 6;
+
+
+
+  background: rgba(250, 248, 244, 0.96);
+
+
+
+  backdrop-filter: blur(8px);
+
+
+
+}
+
+
+
+
+
+
+
+.chat-scroll-wrap {
+
+
+
+  position: relative;
+
+
+
+  flex: 1;
+
+
+
+  min-height: 0;
+
+
+
+  display: flex;
+
+
+
+  flex-direction: column;
+
+
+
+}
+
+
+
+
+
+
+
+.chat-expanded {
+
+
+
+  overflow: auto;
+
+
+
+  -webkit-overflow-scrolling: touch;
+
+
+
+}
+
+
+
+
+
+
+
+.composer-fixed {
+
+
+
+  position: sticky;
+
+
+
+  bottom: 0;
+
+
+
+  z-index: 6;
+
+
+
+  margin-top: 0.35rem;
+
+
+
+  background: rgba(250, 248, 244, 0.96);
+
+
+
+  backdrop-filter: blur(8px);
+
+
+
+}
+
+
+
+
+
+
+
+.chat-jump-bottom {
+
+
+
+  position: absolute;
+
+
+
+  right: 0.75rem;
+
+
+
+  bottom: 0.75rem;
+
+
+
+  z-index: 5;
+
+
+
+  border: none;
+
+
+
+  border-radius: 999px;
+
+
+
+  padding: 0.45rem 0.85rem;
+
+
+
+  background: var(--bg-mid);
+
+
+
+  color: #faf6f0;
+
+
+
+  font: inherit;
+
+
+
+  font-size: 0.82rem;
+
+
+
+  font-weight: 600;
+
+
+
+  box-shadow: 0 6px 18px rgba(15, 42, 36, 0.25);
+
+
+
+  cursor: pointer;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-range-tabs {
+
+
+
+  display: flex;
+
+
+
+  flex-wrap: wrap;
+
+
+
+  gap: 0.35rem;
+
+
+
+  margin: 0.55rem 0 0.75rem;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-range-tab {
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.15);
+
+
+
+  background: #fff;
+
+
+
+  border-radius: 999px;
+
+
+
+  padding: 0.35rem 0.7rem;
+
+
+
+  font: inherit;
+
+
+
+  font-size: 0.8rem;
+
+
+
+  cursor: pointer;
+
+
+
+  color: var(--muted);
+
+
+
+}
+
+
+
+
+
+
+
+.usage-range-tab.active {
+
+
+
+  background: #1a433a;
+
+
+
+  color: #faf6f0;
+
+
+
+  border-color: #1a433a;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-kpi-row {
+
+
+
+  display: grid;
+
+
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+
+
+  gap: 0.5rem;
+
+
+
+  margin-bottom: 0.85rem;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-kpi {
+
+
+
+  background: #fff;
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+  border-radius: 0.7rem;
+
+
+
+  padding: 0.55rem 0.65rem;
+
+
+
+  display: grid;
+
+
+
+  gap: 0.15rem;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-kpi span {
+
+
+
+  font-size: 0.72rem;
+
+
+
+  color: var(--muted);
+
+
+
+}
+
+
+
+
+
+
+
+.usage-kpi strong {
+
+
+
+  font-size: 1.05rem;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-chart {
+
+
+
+  width: 100%;
+
+
+
+  height: auto;
+
+
+
+  display: block;
+
+
+
+  margin: 0 0 0.85rem;
+
+
+
+  background: #fff;
+
+
+
+  border-radius: 0.75rem;
+
+
+
+  border: 1px solid rgba(26, 67, 58, 0.1);
+
+
+
+}
+
+
+
+
+
+
+
+.usage-chart-label {
+
+
+
+  margin: 0.35rem 0 0.35rem;
+
+
+
+  font-size: 0.82rem;
+
+
+
+  font-weight: 600;
+
+
+
+  color: var(--ink);
+
+
+
+}
+
+
+
+
+
+
+
+.usage-legend {
+
+
+
+  display: flex;
+
+
+
+  flex-wrap: wrap;
+
+
+
+  gap: 0.75rem;
+
+
+
+  margin: 0 0 0.45rem;
+
+
+
+  font-size: 0.78rem;
+
+
+
+  color: var(--muted);
+
+
+
+}
+
+
+
+
+
+
+
+.usage-legend i {
+
+
+
+  display: inline-block;
+
+
+
+  width: 0.65rem;
+
+
+
+  height: 0.65rem;
+
+
+
+  border-radius: 2px;
+
+
+
+  margin-right: 0.25rem;
+
+
+
+  vertical-align: middle;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-provider-bars {
+
+
+
+  display: grid;
+
+
+
+  gap: 0.55rem;
+
+
+
+  margin-bottom: 0.35rem;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-provider-row {
+
+
+
+  display: grid;
+
+
+
+  grid-template-columns: 5.5rem 1fr auto;
+
+
+
+  gap: 0.55rem;
+
+
+
+  align-items: center;
+
+
+
+  font-size: 0.82rem;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-provider-label {
+
+
+
+  display: flex;
+
+
+
+  align-items: center;
+
+
+
+  gap: 0.35rem;
+
+
+
+  text-transform: capitalize;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-dot {
+
+
+
+  width: 0.55rem;
+
+
+
+  height: 0.55rem;
+
+
+
+  border-radius: 50%;
+
+
+
+  display: inline-block;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-provider-track {
+
+
+
+  height: 0.55rem;
+
+
+
+  background: rgba(26, 67, 58, 0.08);
+
+
+
+  border-radius: 999px;
+
+
+
+  overflow: hidden;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-provider-fill {
+
+
+
+  height: 100%;
+
+
+
+  border-radius: 999px;
+
+
+
+  min-width: 2px;
+
+
+
+}
+
+
+
+
+
+
+
+.usage-provider-val small {
+
+
+
+  color: var(--muted);
+
+
+
+  font-size: 0.72rem;
+
+
+
+}
+
+
+
+
+
+
+
+@media (max-width: 720px) {
+
+
+
+  .usage-kpi-row {
+
+
+
+    grid-template-columns: 1fr;
+
+
+
+  }
+
+
+
+  .usage-provider-row {
+
+
+
+    grid-template-columns: 1fr;
+
+
+
+    gap: 0.25rem;
+
+
+
+  }
+
+
+
+}
+
+
+
+
+
+
+
+/* —— Chat plein écran (Parler) —— */
+
+.app-shell.screen-interview {
+
+  padding-left: 0;
+
+  padding-right: 0;
+
+  padding-top: 0.35rem;
+
+  width: 100%;
+
+  max-width: 100%;
+
+}
+
+
+
+.app-shell.screen-interview .topbar {
+
+  margin: 0 0.7rem 0.35rem;
+
+}
+
+
+
+.app-shell.screen-interview .bottom-nav {
+
+  /* composer est au-dessus */
+
+}
+
+
+
+.chat-screen {
+
+  display: flex !important;
+
+  flex-direction: column !important;
+
+  height: calc(100dvh - 7.2rem) !important;
+
+  min-height: 0 !important;
+
+  margin: 0 0.55rem !important;
+
+  padding: 0 !important;
+
+  overflow: hidden !important;
+
+  border-radius: 0.9rem;
+
+}
+
+
+
+.chat-top-fixed {
+
+  flex-shrink: 0;
+
+  background: rgba(250, 248, 244, 0.97);
+
+  border-bottom: 1px solid rgba(26, 67, 58, 0.1);
+
+  z-index: 8;
+
+}
+
+
+
+.chat-toolbar {
+
+  position: relative !important;
+
+  top: auto !important;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 0.5rem;
+
+  padding: 0.45rem 0.75rem 0.25rem;
+
+  background: transparent !important;
+
+}
+
+
+
+.chat-history-rail {
+
+  display: flex;
+
+  gap: 0.4rem;
+
+  overflow-x: auto;
+
+  -webkit-overflow-scrolling: touch;
+
+  padding: 0.35rem 0.75rem 0.55rem;
+
+  scrollbar-width: thin;
+
+}
+
+
+
+.chat-history-chip {
+
+  flex: 0 0 auto;
+
+  max-width: 10.5rem;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  border: 1px solid rgba(26, 67, 58, 0.15);
+
+  background: #fff;
+
+  color: var(--ink);
+
+  border-radius: 999px;
+
+  padding: 0.35rem 0.75rem;
+
+  font: inherit;
+
+  font-size: 0.78rem;
+
+  cursor: pointer;
+
+}
+
+
+
+.chat-history-chip-new {
+
+  background: #1a433a;
+
+  color: #faf6f0;
+
+  border-color: #1a433a;
+
+  font-weight: 600;
+
+}
+
+
+
+.chat-history-chip-current {
+
+  background: #e8f2ee;
+
+  border-color: rgba(26, 67, 58, 0.25);
+
+  font-weight: 600;
+
+}
+
+
+
+.chat-panel-open {
+
+  flex: 1 !important;
+
+  min-height: 0 !important;
+
+  display: flex !important;
+
+  flex-direction: column !important;
+
+  padding: 0 !important;
+
+  position: relative;
+
+}
+
+
+
+.chat-expanded {
+
+  flex: 1 !important;
+
+  min-height: 0 !important;
+
+  max-height: none !important;
+
+  overflow-y: auto !important;
+
+  overflow-x: hidden;
+
+  -webkit-overflow-scrolling: touch;
+
+  padding: 0.75rem 0.85rem 0.5rem !important;
+
+  gap: 1.45rem !important;
+
+}
+
+
+
+.composer-dock {
+
+  flex-shrink: 0;
+
+  position: relative !important;
+
+  bottom: auto !important;
+
+  margin: 0.35rem 0.65rem 0.65rem !important;
+
+  z-index: 9;
+
+}
+
+
+
+.chat-jump-bottom {
+
+  position: absolute !important;
+
+  right: 1rem;
+
+  bottom: 4.6rem;
+
+  z-index: 10;
+
+  border: none;
+
+  border-radius: 999px;
+
+  padding: 0.5rem 0.9rem;
+
+  background: #1a433a;
+
+  color: #faf6f0;
+
+  font: inherit;
+
+  font-size: 0.82rem;
+
+  font-weight: 700;
+
+  box-shadow: 0 8px 22px rgba(15, 42, 36, 0.3);
+
+  cursor: pointer;
+
+}
+
+
+
+.chat-status {
+
+  margin: 0 0.75rem 0.45rem !important;
+
+}
+
+
+
+@media (max-width: 720px) {
+
+  .chat-screen {
+
+    height: calc(100dvh - 6.5rem) !important;
+
+    margin: 0 0.35rem !important;
+
+  }
+
+  .chat-jump-bottom {
+
+    bottom: 4.4rem;
+
+  }
+
+}
+
+/* === Chat layout verrouillé (prod) — composer fixe + historique horizontal === */
+.app-shell.screen-interview {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+  padding: 0.25rem 0 calc(4.35rem + env(safe-area-inset-bottom)) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.app-shell.screen-interview .topbar {
+  flex-shrink: 0;
+  margin: 0 0.55rem 0.2rem !important;
+}
+
+.app-shell.screen-interview .offline-banner,
+.app-shell.screen-interview .install-banner {
+  flex-shrink: 0;
+  margin: 0 0.55rem 0.25rem;
+}
+
+.app-shell.screen-interview .chat-screen {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 0.45rem !important;
+  overflow: hidden !important;
+}
+
+.chat-top-fixed {
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 8;
+}
+
+.chat-history-rail {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 0.4rem !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.3rem 0.7rem 0.5rem !important;
+}
+
+.chat-panel-open {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.chat-expanded {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.composer-dock {
+  flex-shrink: 0 !important;
+  position: relative !important;
+  bottom: auto !important;
+  margin: 0.3rem 0.55rem 0.45rem !important;
+  z-index: 12 !important;
+  background: rgba(255, 255, 255, 0.97);
+}
+
+.chat-jump-bottom {
+  position: absolute !important;
+  right: 0.85rem !important;
+  bottom: 4.85rem !important;
+  z-index: 14 !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.25rem;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0.55rem 1rem !important;
+  background: #1a433a !important;
+  color: #faf6f0 !important;
+  font: inherit !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 22px rgba(15, 42, 36, 0.35) !important;
+  cursor: pointer;
+}
+
+.docs-sync-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0.65rem 0.55rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.75rem;
+  background: #fff4e8;
+  border: 1px solid rgba(232, 93, 4, 0.28);
+  color: var(--ink);
+}
+
+.docs-sync-banner p {
+  margin: 0;
+  flex: 1 1 12rem;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  .app-shell.screen-interview {
+    padding-bottom: calc(4.15rem + env(safe-area-inset-bottom)) !important;
+  }
+  .chat-jump-bottom {
+    bottom: 4.55rem !important;
+  }
+}
+
+/* === Parler : aéré, historique replié, composer centré === */
+.app-shell.screen-interview {
+  padding-top: 0.15rem !important;
+}
+
+.app-shell.screen-interview .topbar {
+  display: none !important;
+}
+
+.chat-top-slim {
+  background: transparent !important;
+  border-bottom: none !important;
+  padding: 0.15rem 0.35rem 0.1rem;
+}
+
+.chat-toolbar-slim {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.2rem 0.35rem !important;
+  min-height: 2.4rem;
+}
+
+.chat-history-menu {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.chat-history-toggle {
+  min-width: 7.5rem;
+}
+
+.chat-history-toggle.active {
+  background: #1a433a;
+  color: #faf6f0;
+}
+
+.chat-history-panel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(22rem, 92vw);
+  max-height: min(52vh, 22rem);
+  overflow-y: auto;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.45rem;
+  border-radius: 0.85rem;
+  background: #fff;
+  border: 1px solid rgba(26, 67, 58, 0.14);
+  box-shadow: 0 16px 40px rgba(15, 42, 36, 0.18);
+}
+
+.chat-history-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-history-item:hover:not(:disabled),
+.chat-history-item:focus-visible {
+  background: #e8f2ee;
+  outline: none;
+}
+
+.chat-history-item-new {
+  font-weight: 650;
+  color: #1a433a;
+}
+
+.chat-history-item-current {
+  color: var(--muted);
+}
+
+.chat-history-empty {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.chat-history-rail {
+  display: none !important;
+}
+
+.chat-expanded {
+  gap: 1.7rem !important;
+  padding: 0.85rem 1rem 1rem !important;
+}
+
+.composer-shell {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0.25rem 0.55rem 0.35rem;
+}
+
+.composer-shell .composer-dock {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 !important;
+}
+
+@media (min-width: 900px) {
+  .composer-shell .composer-dock {
+    max-width: 34rem;
+  }
+  .chat-expanded {
+    max-width: 46rem;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+.docs-sync-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.docs-sync-feedback {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  background: #e8f2ee;
+  border: 1px solid rgba(26, 67, 58, 0.16);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  max-width: 36rem;
+}
+
+.docs-sync-feedback-ok {
+  background: #dff3ea;
+  border-color: rgba(42, 157, 143, 0.35);
+}
+
+.docs-sync-feedback-error {
+  background: #fdecea;
+  border-color: rgba(188, 71, 73, 0.35);
+  color: #7a1f22;
+}
+
+
+/* Parcours rapide — ouverture produit */
+.quick-path .panel-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.quick-path h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.quick-path h3 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.quick-chips {
+  margin-top: 0.75rem;
+}
+
+.quick-options {
+  margin-top: 0.5rem;
+}
+
+.quick-results .school-card ul {
+  margin: 0.65rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.quick-results .school-card li {
+  margin-bottom: 0.35rem;
+  line-height: 1.35;
+}
+
+/* ——— Vitrine / landing ——— */
+.landing {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(45, 106, 90, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 10%, rgba(232, 93, 4, 0.12) 0%, transparent 50%),
+    linear-gradient(165deg, #e4f0eb 0%, #f4faf7 42%, #ffffff 100%);
+  color: var(--ink);
+  animation: page-in 0.5s ease both;
+}
+
+.landing-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.landing-top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.88rem;
+}
+
+.landing-top-nav a,
+.landing-footer a,
+.auth-legal-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.landing-top-nav a:hover,
+.landing-footer a:hover,
+.auth-legal-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.landing-hero {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 2rem;
+  text-align: left;
+}
+
+.landing-eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bg-mid);
+  font-weight: 600;
+}
+
+.landing-hero h1 {
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.landing-lead {
+  margin: 1rem 0 1.35rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 32rem;
+}
+
+.landing-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.landing-cta-row-center {
+  justify-content: flex-start;
+}
+
+.landing-code-hint {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.landing-section {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 1.5rem;
+}
+
+.landing-section-alt {
+  background: rgba(255, 255, 255, 0.55);
+  border-block: 1px solid var(--line);
+}
+
+.landing-section h2 {
+  margin: 0 0 0.5rem;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.65rem;
+}
+
+.landing-section-lead {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 36rem;
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.85rem;
+}
+
+.landing-card {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.landing-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.landing-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.landing-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.landing-steps li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.landing-steps strong {
+  font-size: 1rem;
+}
+
+.landing-steps span {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.landing-footer {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: 0.88rem;
+  border-top: 1px solid var(--line);
+}
+
+.landing-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.auth-legal-links {
+  margin: 1.1rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ——— Pages légales ——— */
+.legal-page {
+  min-height: 100dvh;
+  background: linear-gradient(165deg, #e4f0eb 0%, #f4faf7 45%, #ffffff 100%);
+  color: var(--ink);
+}
+
+.legal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.legal-article {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 3rem;
+}
+
+.legal-article h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(1.8rem, 5vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.legal-updated {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+}
+
+.legal-article h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.legal-article p,
+.legal-article li {
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.legal-article ul {
+  padding-left: 1.2rem;
+}
+
+.legal-article a {
+  color: var(--bg-mid);
+}
+
+.legal-back {
+  margin-top: 2rem;
+}

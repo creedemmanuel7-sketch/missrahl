@@ -1,0 +1,40 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/suivi", "destination": "/index.html" },
+    { "source": "/confidentialite", "destination": "/index.html" },
+    { "source": "/mentions-legales", "destination": "/index.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/refresh-deadlines",
+      "schedule": "0 6 * * 1,4"
+    }
+  ],
+  "functions": {
+    "api/orient.ts": {
+      "maxDuration": 60,
+      "includeFiles": "src/**"
+    },
+    "api/history.ts": {
+      "maxDuration": 30,
+      "includeFiles": "src/**"
+    },
+    "api/deadlines.ts": {
+      "maxDuration": 60,
+      "includeFiles": "src/**"
+    },
+    "api/auth.ts": {
+      "maxDuration": 15,
+      "includeFiles": "src/**"
+    },
+    "api/cron/refresh-deadlines.ts": {
+      "maxDuration": 60,
+      "includeFiles": "src/**"
+    }
+  }
+}
